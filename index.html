@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eee8ff">
+  <meta name="description" content="Góc Lời Nhắn - nơi gửi những lời nhắn yêu thương đến mọi người.">
+  <title>Góc Lời Nhắn 💌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">💌 Góc Lời Nhắn</a>
+    <button class="admin-open" id="adminOpen">Quản trị viên</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Gửi một lời nhắn 💜</h1>
+    <p>Đôi khi một lời nhắn nhỏ cũng có thể làm ngày của ai đó trở nên tốt đẹp hơn.</p>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="form-card">
+    <h2>✉️ Viết lời nhắn của bạn</h2>
+
+    <form id="messageForm">
+      <div class="field">
+        <label for="senderName">Tên của bạn</label>
+        <input
+          id="senderName"
+          type="text"
+          maxlength="40"
+          placeholder="Nhập tên hoặc biệt danh..."
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="messageContent">Lời nhắn</label>
+        <textarea
+          id="messageContent"
+          maxlength="1000"
+          placeholder="Hãy viết điều bạn muốn gửi gắm..."
+          required
+        ></textarea>
+        <div class="char-count" id="charCount">0/1000</div>
+      </div>
+
+      <button class="primary-btn" id="sendButton" type="submit">
+        Gửi lời nhắn 💌
+      </button>
+    </form>
+  </section>
+
+  <section class="messages-section">
+    <div class="section-heading">
+      <h2>💜 Những lời nhắn</h2>
+      <span id="messageCount">Đang tải...</span>
+    </div>
+
+    <div class="toolbar">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Tìm kiếm lời nhắn..."
+      >
+
+      <select id="sortSelect">
+        <option value="newest">Mới nhất</option>
+        <option value="popular">Yêu thích nhất</option>
+        <option value="pinned">Được ghim</option>
+      </select>
+    </div>
+
+    <div id="messagesList">
+      <div class="empty-state">Đang tải lời nhắn...</div>
+    </div>
+
+    <button class="primary-btn hidden" id="loadMoreButton">
+      Xem thêm
+    </button>
+  </section>
+
+  <section class="admin-panel hidden" id="adminPanel">
+    <h2>⚙️ Bảng quản trị</h2>
+
+    <div class="admin-stats">
+      <div class="stat-card">
+        <strong id="totalMessages">0</strong>
+        <span>Tổng lời nhắn</span>
+      </div>
+
+      <div class="stat-card">
+        <strong id="totalLikes">0</strong>
+        <span>Tổng lượt thích</span>
+      </div>
+    </div>
+
+    <button class="action-btn" id="logoutButton">
+      Đăng xuất
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  <p>💜 Góc Lời Nhắn — Lan tỏa yêu thương bằng những điều giản dị.</p>
+</footer>
+
+<!-- Đăng nhập quản trị -->
+<div class="modal hidden" id="adminModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeAdminModal">×</button>
+
+    <h2>🔐 Đăng nhập quản trị</h2>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="adminEmail">Email</label>
+        <input
+          type="email"
+          id="adminEmail"
+          placeholder="Email quản trị"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="adminPassword">Mật khẩu</label>
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Mật khẩu"
+          required
+        >
+      </div>
+
+      <button class="primary-btn" type="submit">
+        Đăng nhập
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+  </html>
+  
