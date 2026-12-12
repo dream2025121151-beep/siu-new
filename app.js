@@ -32,7 +32,7 @@ function toast(message) {
   }, 3000);
 }
 
-// Tạo mã nhận diện người thích
+// Tạo mã nhận diện trình duyệt
 function getVoterToken() {
   let token = localStorage.getItem("goc-loi-nhan-voter");
 
@@ -179,7 +179,7 @@ function updateStats() {
   );
 }
 
-// Gửi lời nhắn
+// Gửi lời nhắn - giới hạn 55 giây
 messageForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -191,28 +191,47 @@ messageForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  sendButton.disabled = true;
-  sendButton.textContent = "Đang gửi...";
-
-  const { error } = await db.rpc("submit_message", {
-    p_name: name,
-    p_content: content
-  });
-
-  sendButton.disabled = false;
-  sendButton.textContent = "Gửi lời nhắn 💌";
-
-  if (error) {
-    console.error(error);
-    toast("Gửi thất bại. Hãy thử lại nhé!");
+  if (name.length > 40 || content.length > 1000) {
+    toast("Tên tối đa 40 ký tự, lời nhắn tối đa 1000 ký tự!");
     return;
   }
 
-  messageForm.reset();
-  charCount.textContent = "0/1000";
+  sendButton.disabled = true;
+  sendButton.textContent = "Đang gửi...";
 
-  toast("Gửi lời nhắn thành công! 💜");
-  await loadMessages();
+  try {
+    const { error } = await db.rpc("submit_message", {
+      p_name: name,
+      p_content: content,
+      p_client_token: getVoterToken()
+    });
+
+    if (error) {
+      console.error("Lỗi gửi lời nhắn:", error);
+
+      if (error.message.includes("55 giây")) {
+        toast("Bạn hãy chờ đủ 55 giây rồi gửi tiếp nhé!");
+      } else {
+        toast("Gửi thất bại: " + error.message);
+      }
+
+      return;
+    }
+
+    messageForm.reset();
+    charCount.textContent = "0/1000";
+
+    toast("Gửi lời nhắn thành công! 💜");
+    await loadMessages();
+
+  } catch (error) {
+    console.error(error);
+    toast("Không thể kết nối Supabase!");
+
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "Gửi lời nhắn 💌";
+  }
 });
 
 // Đếm ký tự
@@ -399,4 +418,4 @@ startApp();
 
 // Tự cập nhật dữ liệu mỗi 30 giây
 setInterval(loadMessages, 30000);
-  
+                
