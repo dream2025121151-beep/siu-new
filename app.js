@@ -73,9 +73,11 @@ async function loadMessages() {
 
   if (error) {
     messagesList.innerHTML =
-      '<div class="empty-state">Không thể tải lời nhắn. Hãy kiểm tra cấu hình Supabase và quyền truy cập.</div>';
+      '<div class="empty-state">Lỗi Supabase: ' +
+      escapeHTML(error.message) +
+      '</div>';
 
-    console.error(error);
+    console.error("Supabase error:", error);
     toast("Lỗi tải dữ liệu!");
     return;
   }
